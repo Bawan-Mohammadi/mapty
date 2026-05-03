@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script
+      type="text/javascript"
+      src="/___vscode_livepreview_injected_script"
+    ></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapty</title>
+    <link rel="stylesheet" type="text/css" href="mapty.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script defer src="mapty.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="sidebar">
+        <div>
+          <img class="logo" src="logo (1).png" alt="logo" />
+        </div>
+
+        <div class="sort">
+          <details class="workout-icon workout-sort">
+            <summary class="summary">
+              Sort By
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                viewBox="0 5 28 15"
+              >
+                <!-- Up Arrow (left, taller) -->
+                <line x1="7" y1="18" x2="7" y2="6" />
+                <polyline points="4 9 7 6 10 9" />
+
+                <!-- Down Arrow (right) with smaller gap and taller -->
+                <line x1="15" y1="6" x2="15" y2="18" />
+                <polyline points="12 15 15 18 18 15" />
+              </svg>
+            </summary>
+            <div class="sort-button-wrapper">
+              <button class="sort-button sort-button-radius-top" id="one">
+                Date: Newest to oldest
+              </button>
+              <button class="sort-button" id="two">
+                Date: Oldest to newest
+              </button>
+              <button class="sort-button" id="three">
+                Duration: Longest to shortest
+              </button>
+              <button class="sort-button sort-button-radius-bottom" id="four">
+                Duration: Shortest to longest
+              </button>
+            </div>
+          </details>
+          <button class="workout-icon-sort workout-icon reset-button">
+            <img class="reset-icon" src="reload-svgrepo-com.svg" />
+          </button>
+        </div>
+        <form
+          method="get"
+          id="workouts-form"
+          action=""
+          class="workout hidden form"
+        >
+          <input type="submit" style="display: none" />
+          <div class="form-row">
+            <label for="workouts-input" class="workout-labels">Type</label>
+            <select name="workouts-input" class="workout-inputs input-type">
+              <option value="running">Running</option>
+              <option value="cycling">Cycling</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="input-distance" class="workout-labels">Distance</label>
+            <input
+              type="number"
+              name="input-distance"
+              class="workout-inputs input-distance"
+              placeholder="km"
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="input-duration" class="workout-labels">Duration</label>
+            <input
+              type="number"
+              name="input-duration"
+              class="workout-inputs input-duration"
+              placeholder="min"
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="input-cadence" class="workout-labels">Cadence</label>
+            <input
+              type="number"
+              name="input-cadence"
+              class="workout-inputs input-cadence"
+              placeholder="step/min"
+            />
+          </div>
+          <div class="form-row row-hidden">
+            <label for="input-elev" class="workout-labels">Elev Gain</label>
+            <input
+              type="number"
+              name="input-elev"
+              class="workout-inputs input-elev"
+              placeholder="meters"
+            />
+          </div>
+        </form>
+        <ul class="workouts">
+          <!-- <li class="workout workout-cycling status" data-id="1234567891">
+            <div class="grid">
+              <div>
+                <button class="workout-icon edit">
+                  <svg class="workout-icon-edit">
+                    <use xlink:href="icons.svg#icon-edit-2"></use>
+                  </svg>
+                </button>
+
+                <button class="workout-icon delete">
+                  <svg class="workout-icon-delete">
+                    <use xlink:href="icons.svg#icon-trash"></use>
+                  </svg>
+                </button>
+              </div>
+              <h5 class="workout-calculated-head">Cycling on April 7</h5>
+
+              <div class="workout-stat-one">
+                <span class="icon">🚴‍♀️</span>
+                <span class="workout-calculated-time">2</span>
+                <span class="workout-calculated-unit">KM</span>
+              </div>
+
+              <div class="workout-stat-two">
+                <span class="icon">⏱</span>
+                <span class="workout-calculated-time">1</span>
+                <span class="workout-calculated-unit">MIN</span>
+              </div>
+
+              <div class="workout-stat-three">
+                <span class="icon">⚡️</span>
+                <span class="workout-calculated-time">10</span>
+                <span class="workout-calculated-unit">KM/H</span>
+              </div>
+
+              <div class="workout-stat-four">
+                <span class="icon">⛰</span>
+                <span class="workout-calculated-time">3</span>
+                <span class="workout-calculated-unit">M</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="workout workout-running status" data-id="1234567890">
+            <div class="grid">
+              <div>
+                <button class="workout-icon edit">
+                  <svg class="workout-icon-edit">
+                    <use xlink:href="icons.svg#icon-edit-2"></use>
+                  </svg>
+                </button>
+
+                <button class="workout-icon delete">
+                  <svg class="workout-icon-delete">
+                    <use xlink:href="icons.svg#icon-x"></use>
+                  </svg>
+                </button>
+              </div>
+              <h5 class="workout-calculated-head">Running on April 7</h5>
+
+              <div class="workout-stat-one">
+                <span class="icon"> 🏃‍♂️ </span
+                ><span class="workout-calculated-time">2</span
+                ><span class="workout-calculated-unit">KM</span>
+              </div>
+
+              <div class="workout-stat-two">
+                <span class="icon">⏱</span
+                ><span class="workout-calculated-time">1</span
+                ><span class="workout-calculated-unit">MIN</span>
+              </div>
+
+              <div class="workout-stat-three">
+                <span class="icon">⚡️</span
+                ><span class="workout-calculated-time">10</span
+                ><span class="workout-calculated-unit">MIN/KM</span>
+              </div>
+
+              <div class="workout-stat-four">
+                <span class="icon">🦶🏻</span>
+                <span class="workout-calculated-time">3</span
+                ><span class="workout-calculated-unit">SPM</span>
+              </div>
+            </div>
+          </li> -->
+        </ul>
+      </div>
+
+      <div class="map" id="map"></div>
+    </div>
+  </body>
+</html>

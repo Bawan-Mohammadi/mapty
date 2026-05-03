@@ -1,0 +1,453 @@
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+section-four,
+nav,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  vertical-align: baseline;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  background: #ffffff;
+}
+
+.flex {
+  display: flex;
+  height: 100vh; /* fills screen without overflow */
+}
+
+/* HTML5 display-role reset for older browsers */
+article,
+aside,
+details,
+figcaption,
+figure,
+nav,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+blockquote,
+q {
+  quotes: none;
+}
+
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  background: #ffffff;
+  padding: 1.5rem;
+  height: 100vh;
+  overflow: hidden;
+}
+.sidebar {
+  background: #2d3439;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: center;
+  width: 30rem;
+}
+.map {
+  background: #aaaaaa;
+  flex: 1;
+}
+.container {
+  display: flex;
+  height: 100%;
+}
+.logo {
+  width: 8rem;
+  height: 3rem;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+.workouts {
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scrollbar-width: none; /* Firefox */
+  height: 100%;
+}
+.workout {
+  margin-top: 0.8rem;
+  background: #383f44;
+  border-radius: 0.3rem;
+  width: 23rem;
+  padding: 2rem;
+  cursor: pointer;
+  transition:
+    all 0.5s,
+    transform 1ms;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* label column + input column */
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.workout-labels {
+  color: white;
+  font-size: 0.9rem;
+}
+
+.workout-inputs {
+  width: 4.5rem;
+  padding: 0.2rem 0;
+  outline: none;
+  background: #d0d9db;
+  border: none;
+  border-radius: 0.2rem;
+  appearance: textfield;
+  text-indent: 0.2rem;
+}
+
+.workout-inputs::-webkit-outer-spin-button,
+.workout-inputs::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.workout-inputs:focus {
+  background: white;
+}
+
+.icon {
+  font-size: 1.1rem;
+}
+.workout-calculated-time {
+  font-size: 1rem;
+  color: white;
+}
+.workout-calculated-unit {
+  font-size: 0.7rem;
+  color: #828587;
+  margin-top: 0.1rem;
+}
+.workout-calculated-head {
+  grid-area: head;
+  color: white;
+  font-size: 1rem;
+}
+.workout-running {
+  border-left: 0.3rem solid #00c46a;
+  cursor: pointer;
+}
+.workout-cycling {
+  border-left: 0.3rem solid #ffb545;
+  cursor: pointer;
+}
+.leaflet-popup .leaflet-popup-content-wrapper {
+  background: #2d3439;
+  color: white;
+  border-radius: 5px;
+  padding-right: 0.6rem;
+}
+
+.leaflet-popup .leaflet-popup-content {
+  font-size: 1rem;
+}
+
+.leaflet-popup .leaflet-popup-tip {
+  background: #2d3439;
+}
+
+.running-popup .leaflet-popup-content-wrapper {
+  border-left: 5px solid #00c46a;
+}
+.cycling-popup .leaflet-popup-content-wrapper {
+  border-left: 5px solid #ffb545;
+}
+.hidden {
+  height: 0;
+  padding: 0;
+  opacity: 0;
+  margin: 0;
+}
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2.5rem;
+}
+.form:first-child {
+  margin-bottom: 0.8rem;
+}
+.row-hidden {
+  display: none;
+}
+.workout-stat-one {
+  grid-area: stat1;
+}
+.workout-stat-two {
+  grid-area: stat2;
+}
+.workout-stat-three {
+  grid-area: stat3;
+}
+.workout-stat-four {
+  grid-area: stat4;
+}
+.grid {
+  display: grid;
+  grid-template-areas:
+    "head head head ."
+    "stat1 stat2 stat3 stat4";
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 1rem;
+}
+.grid > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.2rem;
+}
+.workout-icon-delete {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: #aaaaaa;
+  position: absolute;
+  top: -1rem;
+  right: -1.7rem;
+  left: auto;
+}
+.workout-icon {
+  background-color: transparent;
+  outline: none;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  fill: #aaaaaa;
+  color: #aaaaaa;
+}
+.workout-icon-edit {
+  width: 1.4rem;
+  height: 1.4rem;
+  position: absolute;
+  top: -1rem;
+  right: -0.5rem;
+  left: auto;
+}
+
+.workout-sort:hover {
+  color: #777777;
+}
+.popup-delete {
+  outline: none;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  fill: #aaaaaa;
+}
+.popup-delete-adjust {
+  width: 1.2rem;
+  height: 1.2rem;
+  top: -1.6rem;
+  right: -1.8rem;
+  position: absolute;
+}
+
+.popup-content {
+  display: flex;
+  justify-content: center;
+}
+
+.popup-delete-adjust:hover {
+  fill: #777777;
+}
+.workout-icon-edit:hover {
+  fill: #777777;
+}
+.workout-icon-delete:hover {
+  fill: #777777;
+}
+details summary {
+  list-style: none;
+  font-size: 0.8rem;
+  border: 1px solid white;
+  border-radius: 999px;
+  width: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-indent: 0.5rem;
+  color: white;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+.sort-button-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.2px;
+  margin-left: 10px;
+  position: absolute;
+
+}
+.sort-button {
+  outline: none;
+  border: none;
+  width: 14rem;
+  font-size: 0.8rem;
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: flex-start;
+  background-color: white;
+}
+.sort-button-radius-top {
+  border-radius: 12px 12px 0 0;
+  padding-top: 0.8rem;
+}
+.sort-button-radius-bottom {
+  border-radius: 0 0 12px 12px;
+  padding-bottom: 0.8rem;
+}
+.sort-button:hover {
+  background: #efeeee;
+}
+
+details summary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.sort {
+  width: 23rem;
+  margin-left: 3.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  position: fixed;
+  top: 8rem;
+  z-index: 999;
+}
+.reset-icon {
+  width: 1rem;
+
+  fill: white;
+  margin-right: 0.1rem;
+  margin-top: 0.2rem;
+}
+.reset-button {
+  border: 1px solid white;
+  border-radius: 999px;
+padding: 0.1rem;
+  width: 2rem;
+  display: flex;
+  justify-content: center;
+  display: none;
+  margin-top: 1px;
+
+}
+.reset-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}

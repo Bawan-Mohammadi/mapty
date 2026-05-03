@@ -13,10 +13,10 @@ Users can log running and cycling workouts on an interactive map, with options t
 - Data saved in LocalStorage  
 
 ## Built With
-- HTML – structure  
-- CSS – styling  
-- JavaScript – application logic  
-- Leaflet – map functionality  
+- HTML 
+- CSS 
+- JavaScript  
+- Leaflet 
 
 🔒 Built as part of my JavaScript learning journey.
 
